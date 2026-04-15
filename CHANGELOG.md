@@ -5,6 +5,24 @@ Format: `## YYYY-MM-DD — Descripció breu` + detall de canvis i fitxers afecta
 
 ---
 
+## 2026-04-15 — Fix: barra de navegació mòbil sempre destacava "Diagrama"
+
+### Corregit
+- El link "Diagrama" de la barra mòbil inferior tenia `text-secondary` i `FILL: 1` hardcodejats, fent-lo aparèixer sempre com a actiu independentment de la secció visible.
+
+### Canvis
+- Tots els botons de la barra mòbil ara comencen amb l'estil inactiu (`text-on-surface-variant`, `FILL: 0`).
+- Afegit atribut `data-mobile-nav` a cada botó per identificar-lo.
+- Implementat `IntersectionObserver` que detecta quina secció creua el centre de la pantalla i crida `setMobileNavActive()`.
+- `setMobileNavActive()` actualitza color (`text-primary` / `text-on-surface-variant`) i fill de l'icona (`FILL 1` / `FILL 0`) del botó corresponent.
+- Mapeig de seccions a botons: `hero` + `que-es` → Inici; `diagrama` + `com-funciona` → Diagrama; `faq` → FAQ; `curiositats` + `resum` → Curiositats.
+
+### Fitxers afectats
+- `forats-de-cuc/index.html`
+- `forats-de-cuc/CHANGELOG.md`
+
+---
+
 ## 2026-04-15 — Creació inicial del projecte
 
 ### Afegit
